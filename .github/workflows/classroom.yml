@@ -11,6 +11,9 @@ jobs:
   build:
     name: Autograding
     runs-on: ubuntu-latest
+    # Creating a repository from this template emits a push. That first run is the
+    # untouched starter, so grading starts on the next push.
+    if: github.run_number != 1
     steps:
       - uses: actions/checkout@v2
       - uses: education/autograding@v1
